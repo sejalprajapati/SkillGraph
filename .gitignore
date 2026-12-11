@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+.env
+uploads/*
+!uploads/.gitkeep
+ml/saved_models/*
+!ml/saved_models/.gitkeep

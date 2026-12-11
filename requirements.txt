@@ -1,0 +1,15 @@
+
+Flask
+Flask-SQLAlchemy
+Flask-Login
+PyMySQL
+python-dotenv
+pandas
+numpy
+scikit-learn
+nltk
+PyPDF2
+python-docx
+plotly
+joblib
+Werkzeug

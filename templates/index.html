@@ -1,0 +1,165 @@
+
+{% extends "base.html" %}
+
+{% block title %}SkillGraph AI - Career Intelligence{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-7">
+
+                <span class="hero-label">
+                    AI POWERED CAREER INTELLIGENCE
+                </span>
+
+                <h1 class="hero-title">
+                    Discover Your Skills.
+                    <span>Define Your Future.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Analyze your skills, identify career gaps and discover
+                    personalized career opportunities with intelligent
+                    machine learning.
+                </p>
+
+                <div class="d-flex gap-3 flex-wrap">
+
+                    <a href="{{ url_for('auth.register') }}"
+                       class="btn btn-primary-custom btn-lg">
+                        Get Started →
+                    </a>
+
+                    <a href="#features"
+                       class="btn btn-outline-light btn-lg">
+                        Explore Features
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-5 mt-5 mt-lg-0">
+
+                <div class="hero-card">
+
+                    <div class="d-flex justify-content-between">
+                        <span>Career Intelligence</span>
+                        <span class="status-dot">● Active</span>
+                    </div>
+
+                    <div class="score-circle">
+                        <h2>85%</h2>
+                        <p>Skill Match</p>
+                    </div>
+
+                    <div class="skill-line">
+                        <span>Python</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" style="width:90%"></div>
+                    </div>
+
+                    <div class="skill-line">
+                        <span>SQL</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" style="width:75%"></div>
+                    </div>
+
+                    <div class="skill-line">
+                        <span>Machine Learning</span>
+                        <span>65%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" style="width:65%"></div>
+                    </div>
+
+                    <p class="recommendation">
+                        ✨ Your career journey starts here.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<section class="features-section" id="features">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="hero-label">OUR FEATURES</span>
+            <h2 class="section-title">Everything You Need to Grow</h2>
+            <p class="text-secondary">
+                Intelligent tools for your professional journey.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h4>Resume Analysis</h4>
+                    <p>Extract and analyze your technical skills from resumes.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h4>Skill Gap Analysis</h4>
+                    <p>Identify missing skills for your desired career.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h4>Career Recommendations</h4>
+                    <p>Discover suitable career paths based on your skills.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h4>Machine Learning</h4>
+                    <p>Analyze skill patterns using intelligent algorithms.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h4>Learning Roadmap</h4>
+                    <p>Build a personalized plan to improve your skills.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h4>Analytics Dashboard</h4>
+                    <p>Track your progress through interactive analytics.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,67 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SkillGraph AI{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <div class="container">
+
+        <div class="mb-4">
+            <span class="hero-label">STUDENT WORKSPACE</span>
+            <h2>Welcome, {{ user.name }} 👋</h2>
+            <p class="text-secondary">
+                Your personalized career intelligence dashboard.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <span>Total Skills</span>
+                    <h2>0</h2>
+                    <p>Add your skills to get started.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <span>Career Match</span>
+                    <h2>--</h2>
+                    <p>Complete your skill assessment.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <span>Learning Progress</span>
+                    <h2>0%</h2>
+                    <p>Your progress will appear here.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="dashboard-welcome mt-4">
+
+            <h4>Start Your Career Analysis</h4>
+
+            <p>
+                Your account is ready! The next step is adding your
+                technical skills and analyzing your career opportunities.
+            </p>
+
+            <span class="text-info">
+                Coming next: Resume Analyzer and Skill Gap Analysis.
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
