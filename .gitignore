@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 .env
 .venv/
@@ -11,3 +12,13 @@ uploads/*
 ml/saved_models/
 *.log
 .DS_Store
+=======
+venv/
+__pycache__/
+*.pyc
+.env
+uploads/*
+!uploads/.gitkeep
+ml/saved_models/*
+!ml/saved_models/.gitkeep
+>>>>>>> 68bf2f0 (Initial commit - SkillGraph AI)
