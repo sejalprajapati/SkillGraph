@@ -1,0 +1,111 @@
+
+{% extends "base.html" %}
+
+{% block title %}Skill Management | SkillGraph AI{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="mb-2">Student Skill Management</h2>
+    <p class="text-secondary">
+        Add your skills and track your technical proficiency.
+    </p>
+
+    <div class="card bg-dark text-white border-secondary p-4 mb-4">
+
+        <h4>Add or Update Skill</h4>
+
+        <form method="POST">
+
+            <label class="mt-3">Select Skill</label>
+
+            <select name="skill_name" class="form-select" required>
+                <option value="">Choose a skill</option>
+
+                {% for skill in available_skills %}
+                <option value="{{ skill.skill_name }}">
+                    {{ skill.skill_name }} - {{ skill.category }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <label class="mt-3">Proficiency (1-100)</label>
+
+            <input
+                type="number"
+                name="proficiency"
+                min="1"
+                max="100"
+                class="form-control"
+                placeholder="Example: 80"
+                required
+            >
+
+            <button class="btn btn-primary-custom mt-4">
+                Save Skill
+            </button>
+
+        </form>
+
+    </div>
+
+    <h4 class="mb-3">My Technical Skills</h4>
+
+    <div class="row g-3">
+
+        {% for item, skill in student_skills %}
+
+        <div class="col-md-6">
+
+            <div class="card bg-dark text-white border-secondary p-3">
+
+                <div class="d-flex justify-content-between">
+
+                    <h5>{{ skill.skill_name }}</h5>
+
+                    <span>{{ item.proficiency }}%</span>
+
+                </div>
+
+                <div class="progress mt-2">
+                    <div
+                        class="progress-bar"
+                        style="width: {{ item.proficiency }}%">
+                    </div>
+                </div>
+
+                <small class="text-secondary mt-2">
+                    {{ skill.category }}
+                </small>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('skills.delete_skill',
+                                      skill_id=skill.skill_id) }}"
+                    class="mt-3">
+
+                    <button class="btn btn-danger btn-sm">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p class="text-secondary">
+            No skills added yet.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

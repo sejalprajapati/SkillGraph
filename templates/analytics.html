@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillGraph AI Analytics</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/analytics.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <header>
+        <div>
+            <h1>SkillGraph <span>AI</span></h1>
+            <p>Advanced Student Analytics Dashboard</p>
+        </div>
+
+        <a href="{{ url_for('dashboard.dashboard') }}">
+            Back to Dashboard
+        </a>
+    </header>
+
+    <h2>Performance Overview</h2>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>Total Skills</h3>
+            <h1>{{ skills|length }}</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Average Proficiency</h3>
+            <h1>{{ average }}%</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed Activities</h3>
+            <h1>{{ completed }}</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completion Rate</h3>
+            <h1>{{ completion_rate }}%</h1>
+        </div>
+
+    </section>
+
+    <section class="charts">
+
+        <div class="chart-card">
+            <h2>Skill Proficiency</h2>
+            <canvas id="skillChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h2>Learning Progress</h2>
+            <canvas id="progressChart"></canvas>
+        </div>
+
+    </section>
+
+    <section class="chart-card">
+        <h2>Student Skill Details</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Skill</th>
+                    <th>Proficiency</th>
+                    <th>Progress</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for skill in skills %}
+                <tr>
+                    <td>{{ skill.skill_name }}</td>
+
+                    <td>{{ skill.proficiency }}%</td>
+
+                    <td>
+                        <div class="progress-bar">
+                            <div class="progress-fill"
+                            style="width: {{ skill.proficiency }}%">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3">No skills added yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+<script>
+
+const skillLabels = {{ skills | map(attribute='skill_name') | list | tojson }};
+const skillValues = {{ skills | map(attribute='proficiency') | list | tojson }};
+
+new Chart(document.getElementById("skillChart"), {
+    type: "bar",
+
+    data: {
+        labels: skillLabels,
+
+        datasets: [{
+            label: "Skill Proficiency",
+            data: skillValues,
+            backgroundColor: "#8b5cf6",
+            borderRadius: 8
+        }]
+    },
+
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100
+            }
+        }
+    }
+});
+
+
+const progressLabels = {{ progress | map(attribute='status') | list | tojson }};
+const progressValues = {{ progress | map(attribute='total') | list | tojson }};
+
+new Chart(document.getElementById("progressChart"), {
+
+    type: "doughnut",
+
+    data: {
+        labels: progressLabels,
+
+        datasets: [{
+            data: progressValues,
+            backgroundColor: [
+                "#22c55e",
+                "#8b5cf6",
+                "#f59e0b",
+                "#ef4444"
+            ]
+        }]
+    },
+
+    options: {
+        responsive: true
+    }
+
+});
+
+</script>
+
+</body>
+</html>

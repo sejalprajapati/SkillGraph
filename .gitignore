@@ -1,0 +1,13 @@
+
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+instance/
+uploads/*
+!uploads/.gitkeep
+ml/saved_models/
+*.log
+.DS_Store

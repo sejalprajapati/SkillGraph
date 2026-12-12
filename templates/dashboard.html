@@ -6,62 +6,190 @@
 {% block content %}
 
 <section class="dashboard-section">
+<div class="container">
 
-    <div class="container">
+    <div class="mb-4">
+        <span class="hero-label">STUDENT WORKSPACE</span>
 
-        <div class="mb-4">
-            <span class="hero-label">STUDENT WORKSPACE</span>
-            <h2>Welcome, {{ user.name }} 👋</h2>
-            <p class="text-secondary">
-                Your personalized career intelligence dashboard.
-            </p>
+        <h2>Welcome, {{ user.name }} 👋</h2>
+
+        <p class="text-secondary">
+            Your personalized career intelligence dashboard.
+        </p>
+    </div>
+
+    <!-- Dashboard Statistics -->
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="stat-card">
+                <span>Total Skills</span>
+                <h2>{{ total_skills }}</h2>
+                <p>Your registered technical skills.</p>
+            </div>
         </div>
 
-        <div class="row g-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <span>Career Match</span>
 
-            <div class="col-md-4">
-                <div class="stat-card">
-                    <span>Total Skills</span>
-                    <h2>0</h2>
-                    <p>Add your skills to get started.</p>
-                </div>
+                <h2>
+                    {% if career_match is not none %}
+                        {{ career_match }}%
+                    {% else %}
+                        --
+                    {% endif %}
+                </h2>
+
+                <p>Based on your skill assessment.</p>
             </div>
-
-            <div class="col-md-4">
-                <div class="stat-card">
-                    <span>Career Match</span>
-                    <h2>--</h2>
-                    <p>Complete your skill assessment.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="stat-card">
-                    <span>Learning Progress</span>
-                    <h2>0%</h2>
-                    <p>Your progress will appear here.</p>
-                </div>
-            </div>
-
         </div>
 
-        <div class="dashboard-welcome mt-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <span>Learning Progress</span>
+                <h2>{{ learning_progress }}%</h2>
 
-            <h4>Start Your Career Analysis</h4>
-
-            <p>
-                Your account is ready! The next step is adding your
-                technical skills and analyzing your career opportunities.
-            </p>
-
-            <span class="text-info">
-                Coming next: Resume Analyzer and Skill Gap Analysis.
-            </span>
-
+                <p>
+                    {{ completed_progress }} of
+                    {{ total_progress }} completed.
+                </p>
+            </div>
         </div>
 
     </div>
 
+    <!-- Student Skills -->
+
+    <div class="dashboard-welcome mt-4">
+
+        <h4>Your Technical Skills</h4>
+
+        {% if student_skills %}
+
+            <div class="row g-3 mt-2">
+
+                {% for skill, student_skill in student_skills %}
+
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <h5>{{ skill.skill_name }}</h5>
+
+                        <p>
+                            Proficiency:
+                            {{ student_skill.proficiency }}
+                        </p>
+
+                        <div class="progress">
+                            <div
+                                class="progress-bar"
+                                role="progressbar"
+                                style="width: {{ student_skill.proficiency }}%"
+                                aria-valuenow="{{ student_skill.proficiency }}"
+                                aria-valuemin="0"
+                                aria-valuemax="100">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p>No skills added yet. Start by adding your skills.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Career Modules -->
+
+    <div class="mt-5">
+
+        <h3>AI Career Intelligence</h3>
+
+        <p class="text-secondary">
+            Explore your career development tools.
+        </p>
+
+        <div class="row g-4 mt-2">
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <h5>📄 Resume Analysis</h5>
+                    <p>Upload and analyze your resume.</p>
+                    <a href="{{ url_for('career.index') }}"
+                       class="btn btn-primary">
+                        Analyze Resume
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <h5>📊 Skill Gap Analysis</h5>
+                    <p>Identify missing technical skills.</p>
+                    <a href="{{ url_for('skills.index') }}"
+                       class="btn btn-primary">
+                        Analyze Skills
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <h5>🎯 Career Recommendations</h5>
+                    <p>Explore suitable career opportunities.</p>
+                    <a href="{{ url_for('career.index') }}"
+                       class="btn btn-primary">
+                        Explore Careers
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <h5>🤖 AI Predictions</h5>
+                    <p>Explore AI-powered career predictions.</p>
+                    <a href="{{ url_for('analytics.index') }}"
+                       class="btn btn-primary">
+                        View Predictions
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <h5>🚀 Learning Roadmap</h5>
+                    <p>Build your personalized learning path.</p>
+                    <a href="{{ url_for('roadmap.index') }}"
+                       class="btn btn-primary">
+                        View Roadmap
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <h5>📈 Analytics Dashboard</h5>
+                    <p>Track your career development.</p>
+                    <a href="{{ url_for('analytics.index') }}"
+                       class="btn btn-primary">
+                        View Analytics
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
 </section>
 
 {% endblock %}
+

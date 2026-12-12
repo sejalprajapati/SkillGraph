@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}Learning Roadmap | SkillGraph AI{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2>My AI Learning Roadmap</h2>
+
+    <p class="text-secondary">
+        Skills recommended for your career development.
+    </p>
+
+    {% for item in roadmap %}
+
+    <div class="card bg-dark text-white border-secondary p-4 mb-3">
+
+        <div class="d-flex justify-content-between">
+            <h5>{{ item.skill }}</h5>
+            <span class="badge bg-primary">
+                {{ item.status }}
+            </span>
+        </div>
+
+        <p class="text-secondary">
+            Current: {{ item.current }}% |
+            Target: {{ item.target }}%
+        </p>
+
+        <div class="progress">
+            <div class="progress-bar"
+                 style="width: {{ item.current }}%">
+            </div>
+        </div>
+
+        <p class="mt-3 mb-0">
+            Skill gap: {{ item.gap }}%
+        </p>
+
+    </div>
+
+    {% else %}
+
+    <p class="text-success">
+        You have met all the current roadmap targets!
+    </p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

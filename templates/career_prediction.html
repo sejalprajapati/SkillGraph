@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillGraph AI - Career Prediction</title>
+
+    <style>
+        body {
+            background: #0b1020;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .card {
+            background: #151d32;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 12px;
+            border: 1px solid #29344d;
+        }
+
+        h1, h2 {
+            color: #a78bfa;
+        }
+
+        .match {
+            color: #4ade80;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .missing {
+            color: #fb7185;
+            margin: 8px 0;
+        }
+
+        .matched {
+            color: #4ade80;
+            margin: 8px 0;
+        }
+
+        .progress {
+            height: 10px;
+            background: #29344d;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            background: #8b5cf6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>SkillGraph AI</h1>
+    <h2>AI Career Prediction System</h2>
+
+    <div class="card">
+        <h2>Your Skills</h2>
+
+        {% for skill, level in student_skills.items() %}
+            <p>{{ skill }} : {{ level }}%</p>
+        {% else %}
+            <p>No skills found. Add your skills first.</p>
+        {% endfor %}
+    </div>
+
+    <h2>Top Career Recommendations</h2>
+
+    {% for career in recommendations %}
+
+    <div class="card">
+
+        <h2>{{ loop.index }}. {{ career.career }}</h2>
+
+        <p class="match">
+            {{ career.match }}% Match
+        </p>
+
+        <div class="progress">
+            <div class="fill"
+                 style="width: {{ career.match }}%">
+            </div>
+        </div>
+
+        <h3>Matched Skills</h3>
+
+        {% for skill in career.matched_skills %}
+            <p class="matched">
+                ✓ {{ skill.skill }}
+            </p>
+        {% else %}
+            <p>No fully matched skills yet.</p>
+        {% endfor %}
+
+        <h3>Missing Skills</h3>
+
+        {% for skill in career.missing_skills %}
+            <p class="missing">
+                {{ skill.skill }}:
+                Current {{ skill.current }}% |
+                Required {{ skill.required }}% |
+                Gap {{ skill.gap }}%
+            </p>
+        {% else %}
+            <p>All required skill levels achieved!</p>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="card">
+        <h3>No career recommendations available.</h3>
+        <p>Please add your skills to your profile.</p>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
